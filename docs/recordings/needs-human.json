@@ -1,0 +1,65 @@
+{
+  "id": "needs-human",
+  "title": "Price a deal that needs a human",
+  "source": "synthetic",
+  "recorded_at": null,
+  "model": null,
+  "steps": [
+    {
+      "t_ms": 0,
+      "type": "message",
+      "label": "Visitor",
+      "payload": {
+        "text": "Price a $75M 5-year term loan for C-0117 at SOFR + 140 bp, 20 bp upfront"
+      }
+    },
+    {
+      "t_ms": 1000,
+      "type": "tool_call",
+      "label": "Extract deal terms",
+      "payload": {
+        "client": "C-0117",
+        "facility": "term loan",
+        "amount": "$75M",
+        "tenor": "5 years"
+      }
+    },
+    {
+      "t_ms": 2200,
+      "type": "tool_call",
+      "label": "Power Automate · Price deal",
+      "payload": {
+        "flow": "RAROC and approval matrix"
+      }
+    },
+    {
+      "t_ms": 3400,
+      "type": "tool_result",
+      "label": "Price deal",
+      "payload": {
+        "deal_raroc": "14.28%",
+        "hurdle": "15%",
+        "decision": "Needs approval"
+      }
+    },
+    {
+      "t_ms": 4300,
+      "type": "alert",
+      "label": "Approval requested",
+      "payload": {
+        "text": "Sent to the Segment Head through Power Automate Approvals."
+      }
+    },
+    {
+      "t_ms": 5300,
+      "type": "message",
+      "label": "Agent",
+      "payload": {
+        "text": "This deal prices at **14.28%**, below the 15% hurdle, so a Segment Head has to approve it. I've sent the request (DR-00013)."
+      }
+    }
+  ],
+  "outcome": {
+    "summary": "Pending: Segment Head approval"
+  }
+}

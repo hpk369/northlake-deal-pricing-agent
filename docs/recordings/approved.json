@@ -1,0 +1,67 @@
+{
+  "id": "approved",
+  "title": "Price an approved deal",
+  "source": "synthetic",
+  "recorded_at": null,
+  "model": null,
+  "steps": [
+    {
+      "t_ms": 0,
+      "type": "message",
+      "label": "Visitor",
+      "payload": {
+        "text": "Offer C-0142 a $50M 3-year revolver at SOFR + 125 bp with a 25 bp upfront fee"
+      }
+    },
+    {
+      "t_ms": 1000,
+      "type": "tool_call",
+      "label": "Extract deal terms",
+      "payload": {
+        "client": "C-0142",
+        "facility": "revolver",
+        "amount": "$50M",
+        "tenor": "3 years",
+        "spread": "SOFR + 125 bp",
+        "upfront": "25 bp"
+      }
+    },
+    {
+      "t_ms": 2200,
+      "type": "tool_call",
+      "label": "Power Automate · Price deal",
+      "payload": {
+        "flow": "RAROC and approval matrix"
+      }
+    },
+    {
+      "t_ms": 3400,
+      "type": "tool_result",
+      "label": "Price deal",
+      "payload": {
+        "deal_raroc": "16.00%",
+        "hurdle": "15%",
+        "decision": "Approved"
+      }
+    },
+    {
+      "t_ms": 4300,
+      "type": "log",
+      "label": "Dataverse audit row written",
+      "payload": {
+        "request": "DR-00012"
+      }
+    },
+    {
+      "t_ms": 5200,
+      "type": "message",
+      "label": "Agent",
+      "payload": {
+        "text": "Approved. Deal RAROC is **16.00%**, above the 15% hurdle. Request ID DR-00012."
+      }
+    }
+  ],
+  "outcome": {
+    "summary": "Approved at 16.00% RAROC"
+  }
+}

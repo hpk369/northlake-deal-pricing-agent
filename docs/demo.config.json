@@ -1,0 +1,120 @@
+{
+  "$schema": "demo-ui/demo.config.schema.json",
+  "version": 1,
+  "look": "bw",
+  "project": {
+    "name": "Northlake Deal Pricing Agent",
+    "pitch": "An AI agent that prices corporate loans for a fictional bank, does the maths in code, and sends risky deals to a human.",
+    "proves": "Fitting an AI agent into a customer's workflow and approval rules",
+    "stack": [
+      "Copilot Studio",
+      "Power Automate",
+      "Dataverse",
+      "Approvals",
+      "Python",
+      "pytest"
+    ],
+    "notice": "**Northlake Bank is fictional.** Every client, figure and policy in this demo is synthetic. Nothing here is real pricing or financial advice.",
+    "links": {
+      "readme": "https://github.com/hpk369/northlake-deal-pricing-agent#readme",
+      "source": "https://github.com/hpk369/northlake-deal-pricing-agent",
+      "portfolio": "https://portfolio.inkandinfra.com/"
+    },
+    "nav": [
+      {
+        "label": "KPI Variance Explainer",
+        "href": "https://insights.inkandinfra.com"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Tested",
+        "value": "Python mirror of the pricing flow, checked by pytest in CI"
+      }
+    ]
+  },
+  "intro": {
+    "text": "Copy an example into the chat. Client IDs run from C-0101 to C-0150.",
+    "hint": "Then ask for the status of the request ID it gives you, for example *Status of DR-00012?*"
+  },
+  "modes": {
+    "default": "live",
+    "live": {
+      "stage": "embed",
+      "title": "Chat with the agent",
+      "inputName": "chat",
+      "url": "https://copilotstudio.microsoft.com/environments/f5c12bb8-d5e7-ebd2-998a-34c5436492f3/bots/craf9_NorthlakeDealPricingAssistant/webchat?__version__=2&enableFileAttachment=true",
+      "limits": "Limited to 50 priced requests a day"
+    },
+    "replay": {
+      "title": "Pricing run"
+    }
+  },
+  "examples": [
+    {
+      "id": "approved",
+      "label": "Price an approved deal",
+      "prompt": "Offer C-0142 a $50M 3-year revolver at SOFR + 125 bp with a 25 bp upfront fee",
+      "expect": "Approved · 16.00%",
+      "recording": "recordings/approved.json",
+      "explain": [
+        "The agent pulled the deal terms out of one sentence and looked up client C-0142.",
+        "A Power Automate flow, not the language model, calculated RAROC and checked it against the 15% hurdle.",
+        "At 16.00% the deal clears the hurdle, so it was approved and logged to the audit table."
+      ]
+    },
+    {
+      "id": "needs-human",
+      "label": "Price a deal that needs a human",
+      "prompt": "Price a $75M 5-year term loan for C-0117 at SOFR + 140 bp, 20 bp upfront",
+      "expect": "Pending: segment head · 14.28%",
+      "recording": "recordings/needs-human.json",
+      "explain": [
+        "The terms were extracted and priced by the same flow.",
+        "RAROC came out at 14.28%, below the 15% hurdle.",
+        "The agent can't approve that, so it sent the deal to a Segment Head through Power Automate Approvals."
+      ]
+    },
+    {
+      "id": "policy",
+      "label": "Ask the policy",
+      "prompt": "What's the minimum spread for a rating-6 client on a 3-year revolver?",
+      "expect": "LPP 3.2 · SOFR + 110 bp",
+      "explain": [
+        "The question went to the policy knowledge source instead of the pricing flow.",
+        "The answer quotes the clause it came from.",
+        "If the policy doesn't cover a question, the agent says so instead of guessing."
+      ]
+    }
+  ],
+  "how": [
+    "**The agent extracts the terms** and asks for anything missing in one question.",
+    "**A Power Automate flow does all the maths.** Deal and relationship RAROC, pricing floors and the approval matrix are expressions in the flow, never the language model.",
+    "**Below the 15% hurdle, a human decides.** The deal goes to a Segment Head or the Pricing Committee through Power Automate Approvals. The agent can't approve or override.",
+    "**Everything is logged** to a Dataverse audit table: inputs, both RAROC figures, policy clause, decision, approver and comment.",
+    "**Policy answers cite the clause** from three synthetic policy documents."
+  ],
+  "artifacts": [
+    {
+      "label": "Architecture",
+      "href": "https://github.com/hpk369/northlake-deal-pricing-agent#stack",
+      "note": "Stack and data flow"
+    },
+    {
+      "label": "Quickstart",
+      "href": "https://github.com/hpk369/northlake-deal-pricing-agent/blob/main/BUILD.md",
+      "note": "How to rebuild everything"
+    },
+    {
+      "label": "Pricing tests",
+      "href": "https://github.com/hpk369/northlake-deal-pricing-agent/blob/main/tests/test_raroc.py",
+      "note": "The RAROC reference model's tests"
+    },
+    {
+      "label": "Policy documents",
+      "href": "https://github.com/hpk369/northlake-deal-pricing-agent/tree/main/knowledge",
+      "note": "The three synthetic policies it cites"
+    }
+  ],
+  "footer": "Northlake Bank is fictional and all data is synthetic."
+}
